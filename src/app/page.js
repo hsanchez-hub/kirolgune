@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 const Ikonoa = ({ d }) => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -25,17 +26,39 @@ const zerbitzuak = [
   },
 ]
 
+const argazkiak = ['/campo1.png', '/campo2.jpg', '/campo3.jpg']
+
 export default function Hasiera() {
   return (
     <>
       <section className="azala py-5">
-        <div className="container py-lg-5">
+        <div className="azala-fondoa" aria-hidden="true">
+          {argazkiak.map((src, i) => (
+            <div
+              key={src}
+              className="azala-argazkia"
+              style={{ animationDelay: `${i * 4}s` }}
+            >
+              <Image
+                src={src}
+                alt=""
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                style={{ objectFit: 'cover' }}
+              />
+            </div>
+          ))}
+        </div>
+        <div className="azala-geruza"></div>
+
+        <div className="container py-lg-5 position-relative">
           <div className="row align-items-center">
             <div className="col-lg-7">
-              <h1 className="display-5 fw-bold mb-3">
+              <h1 className="display-5 fw-bold mb-3 ">
                 Zure kiroldegia, sakelako telefonoan
               </h1>
-              <p className="lead mb-4">
+              <p className="lead mb-4 fw-bold">
                 KirolGunerekin pistak eta jarduerak sarean erreserbatzen dituzu, egunean 24
                 orduz, mugikorretik edo ordenagailutik.
               </p>
@@ -73,4 +96,3 @@ export default function Hasiera() {
     </>
   )
 }
-
