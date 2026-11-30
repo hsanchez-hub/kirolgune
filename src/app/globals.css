@@ -89,12 +89,40 @@ body {
   place-items: center;
   font-size: 1.4rem;
 }
-/* Alboa (sidebar) */
+/* Administrazioa: mugikorrean menua goian, ordenagailuan ezkerrean */
+.admin-orria {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
 .alboa {
   background: var(--kg-berde-iluna);
   color: #fff;
-  height: calc(90vh - 60px); 
-  z-index: 1000; 
+}
+
+.alboa-menua {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+  .admin-orria {
+    flex-direction: row;
+  }
+
+  .alboa {
+    width: 220px;
+    flex-shrink: 0;
+    min-height: calc(100vh - 65px);
+  }
+
+  .alboa-menua {
+    flex-direction: column;
+    overflow-x: visible;
+    white-space: normal;
+  }
 }
 
 .alboa .navbar-brand {
@@ -136,4 +164,15 @@ body {
 .form-select:focus {
   border-color: var(--kg-berdea);
   box-shadow: 0 0 0 0.25rem rgba(11, 122, 95, 0.2);
+}
+
+/* Oina: sare sozialen esteketan klik egiteko eremu handiagoa */
+.sare-esteka {
+  border-radius: 50%;
+  line-height: 0;
+}
+
+.sare-esteka:focus-visible {
+  outline: 3px solid var(--kg-berdea);
+  outline-offset: 2px;
 }

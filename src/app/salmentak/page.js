@@ -4,8 +4,8 @@ import AdminGoiburua from '@/components/AdminGoiburua'
 export const metadata = { title: 'Salmentak · KirolGune' }
 
 export default function Salmentak() {
-  return <div className='d-flex'>
+  return <div className='admin-orria'>
       <AdminGoiburua/> 
-      <OrriHutsa izenburua="Salmentak" /><br/>
+      <OrriHutsa izenburua="Salmentak" />
       </div>
 }

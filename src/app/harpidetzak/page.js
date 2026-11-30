@@ -1,11 +1,11 @@
 import OrriHutsa from '@/components/OrriHutsa'
 import AdminGoiburua from '@/components/AdminGoiburua'
 
-export const metadata = { title: 'Harpidetz · KirolGune' }
+export const metadata = { title: 'Harpidetzak · KirolGune' }
 
 export default function Harpidetz() {
-  return <div className='d-flex'>
+  return <div className='admin-orria'>
         <AdminGoiburua/> 
-        <OrriHutsa izenburua="Harpidetz" /><br/>
+        <OrriHutsa izenburua="Harpidetzak" />
         </div>
 }

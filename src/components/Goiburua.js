@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const estekak = [
   { bidea: '/', testua: 'Hasiera' },
@@ -17,10 +17,18 @@ export default function Goiburua() {
   const unekoa = usePathname()
   const [logeatuta, setlogeatuta] = useState(false);
 
+  // Mugikorrean, orri batera joatean menua itxi
+  useEffect(() => {
+    document.getElementById('menu-nagusia')?.classList.remove('show')
+    const botoia = document.querySelector('.goiburua .navbar-toggler')
+    botoia?.classList.add('collapsed')
+    botoia?.setAttribute('aria-expanded', 'false')
+  }, [unekoa])
+
   return (
     <header className="goiburua sticky-top">
       <nav className="navbar navbar-expand-lg py-2">
-        <div className="container-fluid">
+        <div className="container">
           <Link className="navbar-brand d-flex align-items-center gap-2" href="/">
             <Image src="/kirolgune-logoa.png" alt="" width={28} height={38} priority />
             KirolGune

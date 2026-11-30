@@ -1,28 +1,27 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const estekak = [
-  { bidea: '/admin', testua: 'admin' },
-  { bidea: '/salmentak', testua: 'salmentak' },
-  { bidea: '/datubase', testua: 'datubase' },
-  { bidea: '/harpidetzak', testua: 'harpidetzak' },
-  { bidea: '/erreserbakadmin', testua: 'Erreserbak-admin' },
+  { bidea: '/admin', testua: 'Panela' },
+  { bidea: '/salmentak', testua: 'Salmentak' },
+  { bidea: '/datubase', testua: 'Datu-basea' },
+  { bidea: '/harpidetzak', testua: 'Harpidetzak' },
+  { bidea: '/erreserbak-admin', testua: 'Erreserbak' },
 ]
 
-export default function Goiburua() {
+export default function AdminGoiburua() {
   const unekoa = usePathname()
 
   return (
-    
-    <aside className="alboa d-flex flex-column p-3  sticky-top" style={{ width: 220 }}>
-      <ul className="nav nav-pills flex-column gap-1 mb-auto">
+    <aside className="alboa p-2 p-lg-3" aria-label="Administrazio menua">
+      <ul className="nav nav-pills alboa-menua gap-1">
         {estekak.map(({ bidea, testua }) => (
           <li className="nav-item" key={bidea}>
             <Link
               className={`nav-link ${unekoa === bidea ? 'active' : ''}`}
+              aria-current={unekoa === bidea ? 'page' : undefined}
               href={bidea}
             >
               {testua}

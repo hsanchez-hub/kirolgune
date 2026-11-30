@@ -16,7 +16,7 @@ export default function Footer() {
             <li key={sarea.izena} className="list-inline-item mx-2">
               <a
                 href={sarea.url}
-                className="nav-link d-inline"
+                className="d-inline-block p-2 sare-esteka"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={sarea.izena}
