@@ -65,12 +65,47 @@ body {
 
 /* Hasiera */
 .azala {
-  background: var(--kg-berde-iluna);
+  position: relative;
+  overflow: hidden;
   color: #fff;
+}
+
+.azala-fondoa {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.azala-argazkia {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: azala-aldatu 12s infinite;
+}
+
+.azala-geruza {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(15, 43, 36, 0.55);
+}
+
+.azala .container {
+  position: relative;
+  z-index: 2;
 }
 
 .azala .lead {
   color: rgba(255, 255, 255, 0.78);
+}
+
+@keyframes azala-aldatu {
+  0%   { opacity: 0; }
+  8%   { opacity: 1; }
+  33%  { opacity: 1; }
+  41%  { opacity: 0; }
+  100% { opacity: 0; }
 }
 
 .zerbitzua {

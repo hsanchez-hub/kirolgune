@@ -12,12 +12,7 @@ const datuak = [
 export default function Kontaktua() {
   return (
     <>
-      <section className="azala py-5">
-        <div className="container">
-          <h1 className="display-6 fw-bold mb-2">Kontaktua</h1>
-          <p className="lead mb-0">Zalantzaren bat duzu? Idatzi iezaguzu eta laster erantzungo dizugu.</p>
-        </div>
-      </section>
+
 
       <section className="py-5">
         <div className="container">
