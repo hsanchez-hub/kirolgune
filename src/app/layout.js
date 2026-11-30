@@ -13,9 +13,9 @@ export default function RootLayout({ children }) {
   
   return (
     <html lang="eu">
-      <body>
+      <body className="d-flex flex-column min-vh-100">
         <Goiburua/>
-        <main>{children}</main>
+        <main className="flex-grow-1">{children}</main>
         <BootstrapJS />
          <Footer />
       </body>
