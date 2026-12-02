@@ -12,10 +12,32 @@ const estekak = [
   { bidea: '/erreserbak', testua: 'Erreserbak' },
   { bidea: '/kontaktua', testua: 'Kontaktua' },
 ]
+const adminEstekak  = [
+  { bidea: '/admin', testua: 'Panela' },
+  { bidea: '/salmentak', testua: 'Salmentak' },
+  { bidea: '/datubase', testua: 'Datu-basea' },
+  { bidea: '/harpidetzak', testua: 'Harpidetzak' },
+  { bidea: '/erreserbak-admin', testua: 'Erreserbak' },
+]
 
 export default function Goiburua() {
   const unekoa = usePathname()
-  const [logeatuta, setlogeatuta] = useState(false);
+  const [logeatuta, setLogeatuta] = useState(false)
+
+  // Leer el estado guardado al cargar
+  useEffect(() => {
+    setLogeatuta(localStorage.getItem('logeatuta') === 'true')
+  }, [])
+
+  const saioaHasi = () => {
+    localStorage.setItem('logeatuta', 'true')
+    setLogeatuta(true)
+  }
+
+  const saioaItxi = () => {
+    localStorage.removeItem('logeatuta')
+    setLogeatuta(false)
+  }
 
   // Mugikorrean, orri batera joatean menua itxi
   useEffect(() => {
@@ -24,6 +46,8 @@ export default function Goiburua() {
     botoia?.classList.add('collapsed')
     botoia?.setAttribute('aria-expanded', 'false')
   }, [unekoa])
+
+  const adminAktibo = adminEstekak.some(({ bidea }) => bidea === unekoa)
 
   return (
     <header className="goiburua sticky-top">
@@ -58,21 +82,49 @@ export default function Goiburua() {
                   </Link>
                 </li>
               ))}
+
+              {logeatuta && (
+                <li className="nav-item dropdown">
+                  <button
+                    className={`nav-link dropdown-toggle px-lg-2 ${adminAktibo ? 'active' : ''}`}
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    Admin
+                  </button>
+                  <ul className="dropdown-menu">
+                    {adminEstekak.map(({ bidea, testua }) => (
+                      <li key={bidea}>
+                        <Link
+                          className={`dropdown-item ${unekoa === bidea ? 'active' : ''}`}
+                          href={bidea}
+                        >
+                          {testua}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              )}
             </ul>
 
-            {logeatuta == false ? (<div className="d-flex gap-2">
-              <Link className="btn btn-outline-primary" href="/saioa-hasi" onClick={() => setlogeatuta(true)}>
-                Saioa hasi
-              </Link>
-              <Link className="btn btn-primary" href="/erregistratu">
-                Erregistratu
-              </Link>
-            </div>) : ( <div className="d-flex gap-2">
-             <Link className="btn btn-outline-primary" href="/" onClick={() => setlogeatuta(false)}>
-                Saioa itxi
-              </Link>   <Link className="btn btn-primary" href="/admin">
-                Admin 
-              </Link> </div>)}
+            {logeatuta ? (
+              <div className="d-flex gap-2">
+                <Link className="btn btn-outline-primary" href="/" onClick={saioaItxi}>
+                  Saioa itxi
+                </Link>
+              </div>
+            ) : (
+              <div className="d-flex gap-2">
+                <Link className="btn btn-outline-primary" href="/saioa-hasi" onClick={saioaHasi}>
+                  Saioa hasi
+                </Link>
+                <Link className="btn btn-primary" href="/erregistratu">
+                  Erregistratu
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </nav>
