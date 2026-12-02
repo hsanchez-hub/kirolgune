@@ -67,6 +67,7 @@ body {
 .azala {
   position: relative;
   overflow: hidden;
+  background: var(--kg-berde-iluna);
   color: #fff;
 }
 
@@ -98,6 +99,17 @@ body {
 
 .azala .lead {
   color: rgba(255, 255, 255, 0.78);
+}
+
+/* Animazioak desaktibatuta dituztenentzat: lehen argazkia geldirik */
+@media (prefers-reduced-motion: reduce) {
+  .azala-argazkia {
+    animation: none;
+  }
+
+  .azala-argazkia:first-child {
+    opacity: 1;
+  }
 }
 
 @keyframes azala-aldatu {
