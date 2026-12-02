@@ -26,7 +26,7 @@ const zerbitzuak = [
   },
 ]
 
-const argazkiak = ['/campo1.png', '/campo2.jpg', '/campo3.jpg']
+const argazkiak = ['/campo1.jpg', '/campo2.jpg', '/campo3.jpg']
 
 export default function Hasiera() {
   return (
@@ -55,7 +55,7 @@ export default function Hasiera() {
         <div className="container py-lg-5 position-relative">
           <div className="row align-items-center">
             <div className="col-lg-7">
-              <h1 className="display-5 fw-bold mb-3 ">
+              <h1 className="display-5 fw-bold mb-3">
                 Zure kiroldegia, sakelako telefonoan
               </h1>
               <p className="lead mb-4 fw-bold">
