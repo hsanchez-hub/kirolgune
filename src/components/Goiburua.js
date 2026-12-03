@@ -12,31 +12,64 @@ const estekak = [
   { bidea: '/erreserbak', testua: 'Erreserbak' },
   { bidea: '/kontaktua', testua: 'Kontaktua' },
 ]
-const adminEstekak  = [
-  { bidea: '/admin', testua: 'Panela' },
-  { bidea: '/salmentak', testua: 'Salmentak' },
-  { bidea: '/datubase', testua: 'Datu-basea' },
-  { bidea: '/harpidetzak', testua: 'Harpidetzak' },
-  { bidea: '/erreserbak-admin', testua: 'Erreserbak' },
-]
+
+// Menús desplegables según el rol elegido
+const rolMenua = {
+  admin: {
+    izenburua: 'Admin',
+    estekak: [
+      { bidea: '/admin', testua: 'Panela' },
+      { bidea: '/salmentak', testua: 'Salmentak' },
+      { bidea: '/datubase', testua: 'Datu-basea' },
+      { bidea: '/harpidetzak', testua: 'Harpidetzak' },
+      { bidea: '/erreserbak-admin', testua: 'Erreserbak' },
+    ],
+  },
+  harrera: {
+    izenburua: 'Harrera',
+    estekak: [
+      { bidea: '/harrera', testua: 'Panela' },
+      { bidea: '/erregistratu', testua: 'Erregistratu' },
+      { bidea: '/erreserbak', testua: 'Erreserbak' },
+    ],
+  },
+  begirale: {
+    izenburua: 'Begirale',
+    estekak: [
+      { bidea: '/begirale', testua: 'Panela' },
+      { bidea: '/jarduerak', testua: 'Jarduerak' },
+      { bidea: '/instalazioak', testua: 'Instalazioak' },
+    ],
+  },
+  bazkide: {
+    izenburua: 'Bazkide',
+    estekak: [
+      { bidea: '/bazkide', testua: 'Panela' },
+      { bidea: '/harpidetzak', testua: 'Harpidetzak' },
+      { bidea: '/erreserbak', testua: 'Erreserbak' },
+    ],
+  },
+}
 
 export default function Goiburua() {
   const unekoa = usePathname()
-  const [logeatuta, setLogeatuta] = useState(false)
+  const [rola, setRola] = useState(null)
 
-  // Leer el estado guardado al cargar
+  // Leer el rol guardado al cargar y escuchar cambios desde SaioaHasiBotoiak
   useEffect(() => {
-    setLogeatuta(localStorage.getItem('logeatuta') === 'true')
+    const eguneratuRola = () => {
+      setRola(localStorage.getItem('rola'))
+    }
+
+    eguneratuRola()
+    window.addEventListener('rolaAldatu', eguneratuRola)
+    return () => window.removeEventListener('rolaAldatu', eguneratuRola)
   }, [])
 
-  const saioaHasi = () => {
-    localStorage.setItem('logeatuta', 'true')
-    setLogeatuta(true)
-  }
-
   const saioaItxi = () => {
-    localStorage.removeItem('logeatuta')
-    setLogeatuta(false)
+    localStorage.removeItem('rola')
+    setRola(null)
+    window.dispatchEvent(new Event('rolaAldatu'))
   }
 
   // Mugikorrean, orri batera joatean menua itxi
@@ -47,7 +80,10 @@ export default function Goiburua() {
     botoia?.setAttribute('aria-expanded', 'false')
   }, [unekoa])
 
-  const adminAktibo = adminEstekak.some(({ bidea }) => bidea === unekoa)
+  const unekoMenua = rola ? rolMenua[rola] : null
+  const rolAktibo = unekoMenua
+    ? unekoMenua.estekak.some(({ bidea }) => bidea === unekoa)
+    : false
 
   return (
     <header className="goiburua sticky-top">
@@ -83,18 +119,19 @@ export default function Goiburua() {
                 </li>
               ))}
 
-              {logeatuta && (
+              {/* Desplegable dinámico según el rol que haya iniciado sesión */}
+              {unekoMenua && (
                 <li className="nav-item dropdown">
                   <button
-                    className={`nav-link dropdown-toggle px-lg-2 ${adminAktibo ? 'active' : ''}`}
+                    className={`nav-link dropdown-toggle px-lg-2 ${rolAktibo ? 'active' : ''}`}
                     type="button"
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
                   >
-                    Admin
+                    {unekoMenua.izenburua}
                   </button>
                   <ul className="dropdown-menu">
-                    {adminEstekak.map(({ bidea, testua }) => (
+                    {unekoMenua.estekak.map(({ bidea, testua }) => (
                       <li key={bidea}>
                         <Link
                           className={`dropdown-item ${unekoa === bidea ? 'active' : ''}`}
@@ -109,7 +146,7 @@ export default function Goiburua() {
               )}
             </ul>
 
-            {logeatuta ? (
+            {rola ? (
               <div className="d-flex gap-2">
                 <Link className="btn btn-outline-primary" href="/" onClick={saioaItxi}>
                   Saioa itxi
@@ -117,7 +154,7 @@ export default function Goiburua() {
               </div>
             ) : (
               <div className="d-flex gap-2">
-                <Link className="btn btn-outline-primary" href="/saioa-hasi" onClick={saioaHasi}>
+                <Link className="btn btn-outline-primary" href="/saioa-hasi">
                   Saioa hasi
                 </Link>
                 <Link className="btn btn-primary" href="/erregistratu">
