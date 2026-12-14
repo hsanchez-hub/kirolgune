@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { api, tokena, saioaGarbitu } from '@/lib/api'
 
 const estekak = [
   { bidea: '/', testua: 'Hasiera' },
@@ -15,6 +16,7 @@ const estekak = [
 
 // Menús desplegables según el rol elegido
 const rolMenua = {
+  arrunta: { izenburua: 'Erabiltzailea', estekak: [{ bidea: '/arrunta', testua: 'Panela' }] },
   admin: {
     izenburua: 'Admin',
     estekak: [
@@ -57,8 +59,10 @@ export default function Goiburua() {
 
   // Leer el rol guardado al cargar y escuchar cambios desde SaioaHasiBotoiak
   useEffect(() => {
-    const eguneratuRola = () => {
-      setRola(localStorage.getItem('rola'))
+    const eguneratuRola = async () => {
+      if (!tokena()) { setRola(null); return }
+      try { const user = await api('/user'); setRola(user.rola) }
+      catch { setRola(null) }
     }
 
     eguneratuRola()
@@ -66,10 +70,13 @@ export default function Goiburua() {
     return () => window.removeEventListener('rolaAldatu', eguneratuRola)
   }, [])
 
-  const saioaItxi = () => {
-    localStorage.removeItem('rola')
+  const saioaItxi = async (e) => {
+    e.preventDefault()
+    try { await api('/saioa-itxi', { method: 'POST' }) }
+    catch (e) { if (e.status !== 401) { alert('Ezin izan da saioa itxi. Saiatu berriro.'); return } }
+    saioaGarbitu()
     setRola(null)
-    window.dispatchEvent(new Event('rolaAldatu'))
+    window.location.assign('/')
   }
 
   // Mugikorrean, orri batera joatean menua itxi
