@@ -15,6 +15,11 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $fillable = ['name', 'abizena', 'jaiotze_data', 'email', 'password'];
     protected $hidden = ['password', 'remember_token'];
 
+    public function sendEmailVerificationNotification()
+    {
+        $this->notify(new \App\Notifications\PostaBerretsi());
+    }
+
     protected function casts(): array
     {
         return [

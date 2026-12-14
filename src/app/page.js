@@ -12,12 +12,12 @@ const zerbitzuak = [
   {
     ikonoa: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
     izenburua: 'Pistak erreserbatu',
-    testua: 'Ikusi zein ordu dauden libre eta erreserbatu pista bat minutu batean, telefonoz deitu gabe.',
+    testua: 'Pisten erreserbak antolatzeko gunea, telefonoz deitu beharrik gabe.',
   },
   {
     ikonoa: 'M9 7a3 3 0 1 0 0-.01M3 21v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0 0-.01M21 21v-1a4 4 0 0 0-4-4',
     izenburua: 'Jardueretan izena eman',
-    testua: 'Yoga, igeriketa, spinning... Aukeratu jarduera eta ziurtatu zure plaza zuzenean.',
+    testua: 'Kiroldegiko jarduerak eta haien ordutegiak leku bakarrean antolatzeko gunea.',
   },
   {
     ikonoa: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
@@ -59,12 +59,11 @@ export default function Hasiera() {
                 Zure kiroldegia, sakelako telefonoan
               </h1>
               <p className="lead mb-4 fw-bold">
-                KirolGunerekin pistak eta jarduerak sarean erreserbatzen dituzu, egunean 24
-                orduz, mugikorretik edo ordenagailutik.
+                KirolGunek kiroldegiaren instalazioak, jarduerak eta erreserbak leku bakarrean biltzen ditu, mugikorretik edo ordenagailutik.
               </p>
               <div className="d-flex flex-wrap gap-2">
-                <Link className="btn btn-light btn-lg" href="/erreserbak">
-                  Erreserbatu orain
+                <Link className="btn btn-light btn-lg" href="/erregistratu">
+                  Sortu kontua
                 </Link>
                 <Link className="btn btn-outline-light btn-lg" href="/jarduerak">
                   Jarduerak ikusi
@@ -91,6 +90,34 @@ export default function Hasiera() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="py-5" style={{ background: 'var(--kg-berde-argia)' }}>
+        <div className="container">
+          <h2 className="h3 fw-bold mb-4">Nola hasi?</h2>
+          <div className="row g-3">
+            {[
+              ['1', 'Sortu kontua', 'Bete erregistro formularioa zure datuekin.'],
+              ['2', 'Berretsi posta', 'Ireki jasotako mezua eta berretsi zure kontua.'],
+              ['3', 'Sartu zure panelera', 'Hasi saioa eta ikusi zure aginte-koadroa.']
+            ].map(([zenbakia, izenburua, testua]) => (
+              <div className="col-md-4" key={zenbakia}>
+                <div className="card zerbitzua h-100 p-4">
+                  <div className="ikonoa mb-3 fw-bold">{zenbakia}</div>
+                  <h3 className="h5">{izenburua}</h3>
+                  <p className="text-secondary mb-0">{testua}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="container text-center py-5">
+        <h2 className="h3 fw-bold">Zure kirol-jarduera, leku bakarrean</h2>
+        <p className="text-secondary">Ezagutu KirolGune eta sartu zure aginte-koadrora.</p>
+        <div className="d-flex justify-content-center flex-wrap gap-2">
+          <Link className="btn btn-primary" href="/erregistratu">Erregistratu</Link>
+          <Link className="btn btn-outline-primary" href="/saioa-hasi">Saioa hasi</Link>
         </div>
       </section>
     </>

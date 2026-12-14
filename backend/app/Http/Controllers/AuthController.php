@@ -44,7 +44,7 @@ class AuthController extends Controller
         if (!$user->hasVerifiedEmail() && $user->markEmailAsVerified()) {
             event(new Verified($user));
         }
-        return response('Posta elektronikoa berretsi da. Saioa hasi dezakezu.');
+        return view('posta-berretsita', ['frontend' => config('app.frontend_url', 'http://localhost:3000')]);
     }
 
     public function saioaHasi(Request $request)
