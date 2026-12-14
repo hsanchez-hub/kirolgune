@@ -42,7 +42,9 @@ function balidatu(datuak) {
 
   if (!emailaKonfirmatu) {
     erroreak.emailaKonfirmatu = 'Berretsi zure posta elektronikoa.'
-  } else if (emaila !== emailaKonfirmatu) {
+  } else if (!EMAIL_EREDUA.test(emailaKonfirmatu)) {
+    erroreak.emailaKonfirmatu = 'Posta elektronikoak ez du formatu egokia.'
+  } else if (emaila.toLowerCase() !== emailaKonfirmatu.toLowerCase()) {
     erroreak.emailaKonfirmatu = 'Posta elektronikoak ez datoz bat.'
   }
 
@@ -259,7 +261,7 @@ export default function ErregistratuFormularioa() {
           {erroreak.pasahitza}
         </div>
         <div id="pasahitza-laguntza" className="form-text">
-          Gutxienez maiuskula bat, minuskula bat, zenbaki bat eta karaktere berezi bat.
+          Gutxienez 8 karaktere, maiuskula bat, minuskula bat, zenbaki bat eta karaktere berezi bat.
         </div>
       </div>
 
