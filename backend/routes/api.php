@@ -11,6 +11,7 @@ Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'berretsi'])
 
 Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('/user', fn (Request $request) => $request->user());
+    Route::get('/panela/{rola}', [\App\Http\Controllers\PanelaController::class, 'ikusi']);
     Route::post('/saioa-itxi', [AuthController::class, 'saioaItxi']);
     Route::get('/admin', function (Request $request) {
         abort_unless($request->user()->rola === 'admin', 403);

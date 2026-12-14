@@ -1,12 +1,7 @@
-import OrriHutsa from '@/components/OrriHutsa'
+import Panela from '@/components/Panela'
 
+export const metadata = { title: 'Panela · KirolGune' }
 
-export const metadata = { title: 'Admin · KirolGune' }
-
-
-export default function Admin() {
-  return <div className='admin-orria'>
-    
-    <OrriHutsa izenburua="Panela" />
-    </div>
+export default function Page() {
+  return <Panela rola="admin" />
 }

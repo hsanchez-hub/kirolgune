@@ -1,7 +1,7 @@
-import OrriHutsa from '@/components/OrriHutsa'
+import Panela from '@/components/Panela'
 
-export const metadata = { title: 'Harrera · KirolGune' }
+export const metadata = { title: 'Panela · KirolGune' }
 
-export default function HarreraPage() {
-  return <OrriHutsa izenburua="Harrera" />
+export default function Page() {
+  return <Panela rola="harrera" />
 }
