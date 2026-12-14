@@ -56,8 +56,10 @@ export default function Panela({ rola, izenburua = 'Aginte-koadroa', children })
             <Txartela izenburua="Erabiltzaileak" balioa={datuak.erabiltzaileak} />
             <Txartela izenburua="Kontu berretsiak" balioa={datuak.berretsitakoak} />
           </>}
-          <Txartela izenburua="Erreserbak" balioa="—" testua="Erreserben datu-eredua prestatu gabe dago." />
-          <Txartela izenburua="Okupazioa" balioa="—" testua="Instalazioen datuak prestatu gabe daude." />
+          <Txartela izenburua="Erreserbak" balioa={datuak.erreserbak} testua={["admin", "harrera"].includes(rola) ? "Berretsitako erreserbak guztira" : "Nire erreserba berretsiak"} />
+          <Txartela izenburua="Instalazioak" balioa={datuak.instalazioak} testua="Instalazio aktiboak" />
+          <Txartela izenburua="Jarduerak" balioa={datuak.jarduerak} testua="Datozen jarduerak" />
+          <Txartela izenburua="Okupazioa" balioa={datuak.okupazioa == null ? "—" : datuak.okupazioa + "%"} testua="Une honetan erreserbatuta dauden instalazio aktiboen ehunekoa" />
         </div>
         <h2 className="h4 mb-3">Sarbide azkarrak</h2>
         <div className="d-flex flex-wrap gap-3">
