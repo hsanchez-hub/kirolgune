@@ -1,0 +1,4 @@
+kg_admin:administrazioa
+kg_harrera:harrera
+kg_begirale:begiraleak
+kg_bazkide:bazkideak
