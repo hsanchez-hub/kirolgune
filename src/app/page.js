@@ -1,3 +1,6 @@
+'use client'
+import Formulario from '@/components/Formulario'
+import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -12,12 +15,12 @@ const zerbitzuak = [
   {
     ikonoa: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
     izenburua: 'Pistak erreserbatu',
-    testua: 'Ikusi zein ordu dauden libre eta erreserbatu pista bat minutu batean, telefonoz deitu gabe.',
+    testua: 'Pisten erreserbak antolatzeko gunea, telefonoz deitu beharrik gabe.',
   },
   {
     ikonoa: 'M9 7a3 3 0 1 0 0-.01M3 21v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0 0-.01M21 21v-1a4 4 0 0 0-4-4',
     izenburua: 'Jardueretan izena eman',
-    testua: 'Yoga, igeriketa, spinning... Aukeratu jarduera eta ziurtatu zure plaza zuzenean.',
+    testua: 'Kiroldegiko jarduerak eta haien ordutegiak leku bakarrean antolatzeko gunea.',
   },
   {
     ikonoa: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
@@ -25,6 +28,30 @@ const zerbitzuak = [
     testua: 'Langileek eta zuzendaritzak okupazioa eta erreserbak leku bakarrean ikusten dituzte.',
   },
 ]
+const blokeak = [
+  {
+    izenburua: 'KONTAKTUA',
+    kolorea: '#4d7c1b',
+    edukia: <p>Ideiarik duzu zerbitzua hobetzeko?<br /><strong>Pistak erreserbatzeko ere, idatzi.</strong></p>,
+    botoia: 'Egin klik hemen',
+    esteka: '#formularioa',
+  },
+  {
+    izenburua: 'JARDUERAK',
+    kolorea: '#2f7d32',
+    edukia: <p><strong>Ikastaro batean izena eman nahi?</strong><br />Aukera asko ditugu, hautatu bat!<br /><em>* Aurrez aurreko izen-emateak lehentasuna du.</em></p>,
+    botoia: 'Eman izena',
+    esteka: '#jarduerak',
+  },
+  {
+    izenburua: 'ORDUTEGIA',
+    kolorea: '#00602b',
+    edukia: <p><strong>Astelehenetik ostiralera:</strong> 7:30-22:00<br /><strong>Larunbatak:</strong> 8:00-21:00<br /><strong>Igandeak:</strong> 8:00-20:00<br /><strong>Jaiegunak:</strong> 8:00-20:00</p>,
+    botoia: 'Galdetu urteko egutegia',
+    esteka: '#formularioa',
+  },
+]
+
 
 const argazkiak = ['/campo1.jpg', '/campo2.jpg', '/campo3.jpg']
 
@@ -59,12 +86,11 @@ export default function Hasiera() {
                 Zure kiroldegia, sakelako telefonoan
               </h1>
               <p className="lead mb-4 fw-bold">
-                KirolGunerekin pistak eta jarduerak sarean erreserbatzen dituzu, egunean 24
-                orduz, mugikorretik edo ordenagailutik.
+                KirolGunek kiroldegiaren instalazioak, jarduerak eta erreserbak leku bakarrean biltzen ditu, mugikorretik edo ordenagailutik.
               </p>
               <div className="d-flex flex-wrap gap-2">
-                <Link className="btn btn-light btn-lg" href="/erreserbak">
-                  Erreserbatu orain
+                <Link className="btn btn-light btn-lg" href="/erregistratu">
+                  Sortu kontua
                 </Link>
                 <Link className="btn btn-outline-light btn-lg" href="/jarduerak">
                   Jarduerak ikusi
@@ -93,6 +119,25 @@ export default function Hasiera() {
           </div>
         </div>
       </section>
+    
+   <section id="zerbitzuak" style={{ scrollMarginTop: '80px' }} className="py-4">
+        <div className="container">
+          <div className="row g-0">
+            {blokeak.map((blokea) => (
+              <div className="col-lg-4 d-flex flex-column align-items-start text-white p-4"
+                style={{ background: blokea.kolorea }} key={blokea.izenburua}>
+                <h2 className="h4 mb-3">{blokea.izenburua}</h2>
+                {blokea.edukia}
+                <a href={blokea.esteka} className="btn btn-outline-light rounded-0 px-3 py-2 mt-auto">
+                  {blokea.botoia} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+       </section>
+
+      <Formulario />
     </>
   )
 }

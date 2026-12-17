@@ -1,9 +1,7 @@
-import OrriHutsa from '@/components/OrriHutsa'
+import Panela from '@/components/Panela'
 
 export const metadata = { title: 'Salmentak · KirolGune' }
 
-export default function Salmentak() {
-  return <div className='admin-orria'>
-      <OrriHutsa izenburua="Salmentak" />
-      </div>
+export default function Page() {
+  return <Panela rola="admin" izenburua="Salmentak"><p className="text-secondary">Atal hau garatzen ari da.</p></Panela>
 }

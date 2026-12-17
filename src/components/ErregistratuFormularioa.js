@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { api } from '@/lib/api'
 
 const hasierakoak = {
   izena: '',
@@ -41,7 +42,9 @@ function balidatu(datuak) {
 
   if (!emailaKonfirmatu) {
     erroreak.emailaKonfirmatu = 'Berretsi zure posta elektronikoa.'
-  } else if (emaila !== emailaKonfirmatu) {
+  } else if (!EMAIL_EREDUA.test(emailaKonfirmatu)) {
+    erroreak.emailaKonfirmatu = 'Posta elektronikoak ez du formatu egokia.'
+  } else if (emaila.toLowerCase() !== emailaKonfirmatu.toLowerCase()) {
     erroreak.emailaKonfirmatu = 'Posta elektronikoak ez datoz bat.'
   }
 
@@ -49,6 +52,7 @@ function balidatu(datuak) {
     erroreak.pasahitza = 'Idatzi pasahitza.'
   } else {
     const faltaDirenak = []
+    if (pasahitza.length < 8) faltaDirenak.push('8 karaktere')
     if (!/[A-Z]/.test(pasahitza)) faltaDirenak.push('maiuskula bat')
     if (!/[a-z]/.test(pasahitza)) faltaDirenak.push('minuskula bat')
     if (!/[0-9]/.test(pasahitza)) faltaDirenak.push('zenbaki bat')
@@ -67,6 +71,8 @@ export default function ErregistratuFormularioa() {
   const [erroreak, setErroreak] = useState({})
   const [ukituak, setUkituak] = useState({})
   const [bidalita, setBidalita] = useState(false)
+  const [bidaltzen, setBidaltzen] = useState(false)
+  const [mezua, setMezua] = useState('')
 
   const aldatu = (e) => {
     const { name, value } = e.target
@@ -81,7 +87,7 @@ export default function ErregistratuFormularioa() {
     setErroreak(balidatu(datuak))
   }
 
-  const bidali = (e) => {
+  const bidali = async (e) => {
     e.preventDefault()
     const errore = balidatu(datuak)
     setErroreak(errore)
@@ -99,10 +105,17 @@ export default function ErregistratuFormularioa() {
       return
     }
 
-    // Hurrengo sprintetan Laravel-en APIra bidaliko da (POST /api/erregistratu)
-    setBidalita(true)
-    setDatuak(hasierakoak)
-    setUkituak({})
+    setBidaltzen(true)
+    setMezua('')
+    try {
+      await api('/erregistratu', { method: 'POST', body: JSON.stringify(datuak) })
+      setBidalita(true)
+      setDatuak(hasierakoak)
+      setUkituak({})
+    } catch (e) {
+      setErroreak(Object.fromEntries(Object.entries(e.errors || {}).map(([k,v]) => [k, v[0]])))
+      setMezua(e.message)
+    } finally { setBidaltzen(false) }
   }
 
   const klasea = (eremua) =>
@@ -112,9 +125,10 @@ export default function ErregistratuFormularioa() {
 
   return (
     <form onSubmit={bidali} noValidate aria-label="Erregistro formularioa">
+      {mezua && <div className="alert alert-danger" role="alert">{mezua}</div>}
       {bidalita && (
         <div className="alert alert-success" role="status">
-          Ongi etorri! Zure kontua behar bezala erregistratu da.
+          Begiratu zure posta elektronikoa kontua berresteko.
         </div>
       )}
 
@@ -247,7 +261,7 @@ export default function ErregistratuFormularioa() {
           {erroreak.pasahitza}
         </div>
         <div id="pasahitza-laguntza" className="form-text">
-          Gutxienez maiuskula bat, minuskula bat, zenbaki bat eta karaktere berezi bat.
+          Gutxienez 8 karaktere, maiuskula bat, minuskula bat, zenbaki bat eta karaktere berezi bat.
         </div>
       </div>
 
@@ -255,7 +269,7 @@ export default function ErregistratuFormularioa() {
         <span className="text-danger">*</span> Derrigorrezko eremuak
       </p>
 
-      <button type="submit" className="btn btn-primary btn-lg w-100">
+      <button type="submit" disabled={bidaltzen} className="btn btn-primary btn-lg w-100">
         Erregistratu
       </button>
     </form>
