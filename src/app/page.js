@@ -1,3 +1,6 @@
+'use client'
+import Formulario from '@/components/Formulario'
+import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -25,6 +28,30 @@ const zerbitzuak = [
     testua: 'Langileek eta zuzendaritzak okupazioa eta erreserbak leku bakarrean ikusten dituzte.',
   },
 ]
+const blokeak = [
+  {
+    izenburua: 'KONTAKTUA',
+    kolorea: '#4d7c1b',
+    edukia: <p>Ideiarik duzu zerbitzua hobetzeko?<br /><strong>Pistak erreserbatzeko ere, idatzi.</strong></p>,
+    botoia: 'Egin klik hemen',
+    esteka: '#formularioa',
+  },
+  {
+    izenburua: 'JARDUERAK',
+    kolorea: '#2f7d32',
+    edukia: <p><strong>Ikastaro batean izena eman nahi?</strong><br />Aukera asko ditugu, hautatu bat!<br /><em>* Aurrez aurreko izen-emateak lehentasuna du.</em></p>,
+    botoia: 'Eman izena',
+    esteka: '#jarduerak',
+  },
+  {
+    izenburua: 'ORDUTEGIA',
+    kolorea: '#00602b',
+    edukia: <p><strong>Astelehenetik ostiralera:</strong> 7:30-22:00<br /><strong>Larunbatak:</strong> 8:00-21:00<br /><strong>Igandeak:</strong> 8:00-20:00<br /><strong>Jaiegunak:</strong> 8:00-20:00</p>,
+    botoia: 'Galdetu urteko egutegia',
+    esteka: '#formularioa',
+  },
+]
+
 
 const argazkiak = ['/campo1.jpg', '/campo2.jpg', '/campo3.jpg']
 
@@ -92,34 +119,25 @@ export default function Hasiera() {
           </div>
         </div>
       </section>
-      <section className="py-5" style={{ background: 'var(--kg-berde-argia)' }}>
+    
+   <section id="zerbitzuak" style={{ scrollMarginTop: '80px' }} className="py-4">
         <div className="container">
-          <h2 className="h3 fw-bold mb-4">Nola hasi?</h2>
-          <div className="row g-3">
-            {[
-              ['1', 'Sortu kontua', 'Bete erregistro formularioa zure datuekin.'],
-              ['2', 'Berretsi posta', 'Ireki jasotako mezua eta berretsi zure kontua.'],
-              ['3', 'Sartu zure panelera', 'Hasi saioa eta ikusi zure aginte-koadroa.']
-            ].map(([zenbakia, izenburua, testua]) => (
-              <div className="col-md-4" key={zenbakia}>
-                <div className="card zerbitzua h-100 p-4">
-                  <div className="ikonoa mb-3 fw-bold">{zenbakia}</div>
-                  <h3 className="h5">{izenburua}</h3>
-                  <p className="text-secondary mb-0">{testua}</p>
-                </div>
+          <div className="row g-0">
+            {blokeak.map((blokea) => (
+              <div className="col-lg-4 d-flex flex-column align-items-start text-white p-4"
+                style={{ background: blokea.kolorea }} key={blokea.izenburua}>
+                <h2 className="h4 mb-3">{blokea.izenburua}</h2>
+                {blokea.edukia}
+                <a href={blokea.esteka} className="btn btn-outline-light rounded-0 px-3 py-2 mt-auto">
+                  {blokea.botoia} <span aria-hidden="true">→</span>
+                </a>
               </div>
             ))}
           </div>
         </div>
-      </section>
-      <section className="container text-center py-5">
-        <h2 className="h3 fw-bold">Zure kirol-jarduera, leku bakarrean</h2>
-        <p className="text-secondary">Ezagutu KirolGune eta sartu zure aginte-koadrora.</p>
-        <div className="d-flex justify-content-center flex-wrap gap-2">
-          <Link className="btn btn-primary" href="/erregistratu">Erregistratu</Link>
-          <Link className="btn btn-outline-primary" href="/saioa-hasi">Saioa hasi</Link>
-        </div>
-      </section>
+       </section>
+
+      <Formulario />
     </>
   )
 }
